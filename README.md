@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Maylan Craft — Сезон 3
 
-## Getting Started
+Страница-анонс 3 сезона приватного ванильного сервера Maylan Craft.
+Next.js (App Router) + TypeScript + Tailwind CSS v4, полностью статическая.
 
-First, run the development server:
+## Запуск
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # продакшен-сборка
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Деплой на Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Импортируй репозиторий в Vercel — настройки по умолчанию подходят, переменные окружения не нужны.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Где что лежит
 
-## Learn More
+```
+src/
+  content/                 ← весь текст сайта, вёрстку трогать не нужно
+    site.ts                ссылки для заявок, дата старта сезона
+    types.ts               типы фич и блоков
+    season-3/
+      index.ts             реестр фич: порядок секций и хотбара
+      minecraft-26-4.ts    по файлу на фичу
+      fabric.ts  chat.ts  daystreaks.ts  community.ts  events.ts  coming-soon.ts
+  components/
+    layout/                Hero, HotbarNav, Footer
+    feature/               FeatureSection — обёртка секции
+    blocks/                BlockRenderer — рендер типовых блоков
+    custom/                интерактив: ChatMock, StreakDemo, EventList
+    ui/                    PixelIcon + icons.ts, кнопки, бейджи
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Как добавить новую фичу
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Создай файл `src/content/season-3/my-feature.ts`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```ts
+import type { Feature } from "../types";
 
-## Deploy on Vercel
+export const myFeature: Feature = {
+  id: "my-feature",          // якорь: /#my-feature
+  navLabel: "Фича",          // подпись в хотбаре
+  icon: "crystal",           // любая иконка из components/ui/icons.ts
+  eyebrow: "Категория",
+  title: "Заголовок секции",
+  summary: "Пара предложений о сути.",
+  status: "in-progress",     // ready | in-progress | planned
+  accent: "amethyst",        // ice | grass | gold | redstone | amethyst | copper
+  blocks: [
+    { type: "cards", columns: 3, items: [{ icon: "bolt", title: "…", text: "…" }] },
+    { type: "callout", tone: "info", text: "…" },
+  ],
+};
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+2. Добавь её в массив в `src/content/season-3/index.ts`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Секция, номер, якорь и слот в хотбаре появятся сами.
+
+Если фича ещё не готова к показу — поставь `status: "planned"` и `blocks: []`: получится карточка-тизер.
+
+### Типы блоков
+
+| `type`    | Что рисует                                   |
+| --------- | -------------------------------------------- |
+| `prose`   | абзацы текста                                |
+| `facts`   | ряд «подпись — значение»                     |
+| `cards`   | сетка карточек с иконками (2 или 3 колонки)  |
+| `pillars` | крупные пронумерованные блоки со списками    |
+| `compare` | таблица «было / стало»                       |
+| `steps`   | пронумерованные шаги                         |
+| `callout` | заметка или предупреждение со ссылкой        |
+| `custom`  | интерактивный компонент из `components/custom` |
+
+Новый тип блока: опиши его в `Block` (`content/types.ts`) и добавь `case` в `components/blocks/BlockRenderer.tsx` — TypeScript подскажет, если что-то забыто.
+
+## Как добавить ивент
+
+Допиши объект в массив `seasonEvents` в `src/content/season-3/events.ts`:
+
+```ts
+{
+  id: "double-xp",
+  icon: "star",
+  title: "Название",
+  text: "Что происходит.",
+  when: "1–7 декабря",
+  status: "upcoming",        // active | upcoming | tba
+  rules: ["Необязательный список правил"],
+}
+```
+
+## Что нужно заполнить (помечено `TODO` в коде)
+
+- `content/site.ts` — дата старта сезона
+- `content/season-3/daystreaks.ts` — реальные пороги, названия и цвета значков
+- `content/season-3/chat.ts` — точные шаги и команды привязки профилей
+- `content/season-3/minecraft-26-4.ts` — `dropName`, когда Mojang объявит официальное название дропа
+
+## Иконки
+
+Вся графика — собственный пиксель-арт, текстуры Minecraft не используются. Иконка — это сетка символов в `components/ui/icons.ts`; новая запись там сразу доступна по имени в контенте.
+
+Сведения о версии 26.4 пересказаны по [Minecraft Wiki](https://minecraft.wiki/w/Fourth_Drop_2026).
+Проект неофициальный и не связан с Mojang и Microsoft.

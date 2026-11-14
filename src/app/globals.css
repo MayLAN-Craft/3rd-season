@@ -1,26 +1,221 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-rubik), system-ui, sans-serif;
+  --font-pixel: var(--font-tiny5), "Courier New", monospace;
+  --font-display: var(--font-press-start), "Courier New", monospace;
+
+  --color-deep: #0b1017;
+  --color-night: #101a27;
+  --color-panel: #151d29;
+  --color-panel-2: #1e2836;
+  --color-line: #04070b;
+  --color-ink: #e9f0f7;
+  --color-muted: #9babbd;
+  --color-ice: #7fd6ff;
+  --color-gold: #ffc83d;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --accent: #7fd6ff;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-deep);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-deep);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-ice);
+  color: var(--color-deep);
+}
+
+/* ---------- Пиксельные поверхности ---------- */
+
+/* Выпуклая панель — как окно инвентаря */
+.pixel-frame {
+  background: var(--color-panel);
+  border: 3px solid var(--color-line);
+  box-shadow:
+    inset 3px 3px 0 rgb(255 255 255 / 0.07),
+    inset -3px -3px 0 rgb(0 0 0 / 0.4);
+}
+
+/* Вдавленный слот */
+.pixel-slot {
+  background: #0e141d;
+  border: 3px solid var(--color-line);
+  box-shadow:
+    inset 3px 3px 0 rgb(0 0 0 / 0.55),
+    inset -3px -3px 0 rgb(255 255 255 / 0.08);
+}
+
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.2rem 0.95rem;
+  font-family: var(--font-pixel);
+  font-size: 1.25rem;
+  line-height: 1.1;
+  color: #071018;
+  background: var(--btn, var(--color-ice));
+  border: 3px solid var(--color-line);
+  box-shadow:
+    inset 3px 3px 0 rgb(255 255 255 / 0.4),
+    inset -3px -5px 0 rgb(0 0 0 / 0.28),
+    0 5px 0 var(--color-line);
+  transition:
+    transform 80ms steps(2),
+    filter 120ms;
+}
+
+.pixel-btn:hover {
+  filter: brightness(1.12);
+}
+
+.pixel-btn:active {
+  transform: translateY(5px);
+  box-shadow:
+    inset 3px 3px 0 rgb(255 255 255 / 0.4),
+    inset -3px -3px 0 rgb(0 0 0 / 0.28);
+}
+
+.pixel-btn:focus-visible,
+.focus-ring:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Полоса из «блоков» между секциями */
+.block-divider {
+  height: 12px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-panel-2) 0 12px,
+    var(--color-panel) 12px 24px,
+    #263243 24px 36px,
+    var(--color-panel) 36px 48px
+  );
+  border-block: 3px solid var(--color-line);
+}
+
+/* ---------- Заголовки ---------- */
+
+/* У пиксельных шрифтов одно начертание — запрещаем браузеру «дорисовывать» жирное */
+.font-pixel,
+.font-display,
+.pixel-btn,
+.hero-title,
+.section-number {
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  line-height: 1.05;
+  font-size: clamp(2.8rem, 14vw, 9rem);
+  color: #f4fbff;
+  text-shadow:
+    0 0.045em 0 #7fd6ff,
+    0 0.09em 0 #3c94c4,
+    0 0.135em 0 #1c4f70,
+    0 0.2em 0 var(--color-line);
+}
+
+.section-number {
+  font-family: var(--font-display);
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--accent);
+  opacity: 0.55;
+}
+
+/* ---------- Снег ---------- */
+
+.snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+}
+
+.snow-far {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23bfe6fa'%3E%3Crect x='18' y='22' width='3' height='3'/%3E%3Crect x='96' y='64' width='3' height='3'/%3E%3Crect x='170' y='12' width='3' height='3'/%3E%3Crect x='60' y='140' width='3' height='3'/%3E%3Crect x='200' y='120' width='3' height='3'/%3E%3Crect x='130' y='190' width='3' height='3'/%3E%3Crect x='24' y='210' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.45;
+  animation: snowfall 26s linear infinite;
+}
+
+.snow-near {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23ffffff'%3E%3Crect x='40' y='50' width='5' height='5'/%3E%3Crect x='150' y='90' width='5' height='5'/%3E%3Crect x='210' y='30' width='5' height='5'/%3E%3Crect x='100' y='170' width='5' height='5'/%3E%3Crect x='10' y='130' width='5' height='5'/%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.8;
+  animation: snowfall 14s linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    background-position: -240px 480px;
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.bob {
+  animation: bob 2.4s steps(4) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .snow-far,
+  .snow-near,
+  .bob {
+    animation: none;
+  }
+}
+
+/* ---------- Ползунок дейстриков ---------- */
+
+.pixel-range {
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  background: #0e141d;
+  border: 3px solid var(--color-line);
+  box-shadow: inset 3px 3px 0 rgb(0 0 0 / 0.55);
+}
+
+.pixel-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 30px;
+  background: var(--accent);
+  border: 3px solid var(--color-line);
+  box-shadow:
+    inset 3px 3px 0 rgb(255 255 255 / 0.4),
+    inset -3px -3px 0 rgb(0 0 0 / 0.3);
+  cursor: grab;
+}
+
+.pixel-range::-moz-range-thumb {
+  width: 16px;
+  height: 24px;
+  border-radius: 0;
+  background: var(--accent);
+  border: 3px solid var(--color-line);
+  cursor: grab;
 }
