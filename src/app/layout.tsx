@@ -1,12 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Press_Start_2P, Rubik, Tiny5 } from "next/font/google";
+import { Press_Start_2P, Rubik } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const tiny5 = Tiny5({
-  variable: "--font-tiny5",
+const minecraftDefault = localFont({
+  src: "./fonts/MinecraftDefault.ttf",
+  variable: "--font-minecraft",
   weight: "400",
-  subsets: ["latin", "cyrillic"],
+  style: "normal",
+  display: "swap",
 });
 
 const pressStart = Press_Start_2P({
@@ -39,7 +42,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ru" className={`${tiny5.variable} ${pressStart.variable} ${rubik.variable} antialiased`}>
+    <html
+      lang="ru"
+      className={`${minecraftDefault.variable} ${pressStart.variable} ${rubik.variable} antialiased`}
+    >
       <body>{children}</body>
     </html>
   );

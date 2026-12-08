@@ -2,7 +2,7 @@
 
 @theme inline {
   --font-sans: var(--font-rubik), system-ui, sans-serif;
-  --font-pixel: var(--font-tiny5), "Courier New", monospace;
+  --font-pixel: var(--font-minecraft), "Courier New", monospace;
   --font-display: var(--font-press-start), "Courier New", monospace;
 
   --color-deep: #0b1017;
