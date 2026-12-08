@@ -54,7 +54,7 @@ export function HotbarNav({ items }: { items: NavItem[] }) {
               <a
                 href={`#${item.id}`}
                 aria-current={isActive ? "true" : undefined}
-                className={`focus-ring pixel-slot relative flex h-16 w-[4.5rem] flex-col items-center justify-center gap-1 transition-colors sm:w-24 ${
+                className={`focus-ring pixel-slot relative flex h-16 w-20 flex-col items-center justify-center gap-1 px-1 transition-colors sm:w-24 ${
                   isActive ? "!border-white bg-panel-2" : "hover:bg-panel-2"
                 }`}
               >

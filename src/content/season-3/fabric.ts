@@ -8,7 +8,6 @@ export const fabric: Feature = {
   title: "С Paper на Fabric",
   summary:
     "Paper ускоряет сервер, переписывая саму игру, и часть ванильного поведения при этом теряется. Fabric игру не трогает: всё работает так, как задумано в Mojang, а скорость мы добираем модами, которые не меняют геймплей.",
-  status: "ready",
   accent: "grass",
   blocks: [
     {

@@ -24,7 +24,6 @@ export const chat: Feature = {
   title: "Чат переписан с нуля",
   summary:
     "Игровой чат, Discord и Telegram теперь — один разговор. Профили привязываются к игровому аккаунту по отдельности: можно подключить что-то одно или оба сразу.",
-  status: "in-progress",
   accent: "amethyst",
   blocks: [
     { type: "custom", component: "chat-mock" },
@@ -50,7 +49,6 @@ export const chat: Feature = {
       ],
     },
     {
-      // TODO: заменить на точные команды, когда привязка будет готова
       type: "steps",
       title: "Как привязать профиль",
       items: [
@@ -67,11 +65,6 @@ export const chat: Feature = {
           text: "Профиль связан с игровым аккаунтом. Второй мессенджер подключается так же, в любой момент.",
         },
       ],
-    },
-    {
-      type: "callout",
-      tone: "info",
-      text: "Точные команды привязки опубликуем ближе к старту сезона.",
     },
   ],
 };

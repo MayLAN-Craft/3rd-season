@@ -65,12 +65,12 @@ export function Hero() {
         </div>
 
         <p className="mt-10 max-w-2xl text-lg text-ink/90 sm:text-xl">
-          Новая версия игры, новое ядро, переписанный чат, дейстрики, временные ивенты и
-          комьюнити, которое играет не только в Minecraft.
+          Minecraft 26.4 Deep Freeze, переход на Fabric, переписанный чат, дейстрики, система MDP,
+          новые достижения, временные ивенты и комьюнити, которое играет не только в Minecraft.
         </p>
 
         <p className="mt-4 font-pixel text-lg text-muted">
-          Старт сезона: <span className="text-ink">{site.startDate ?? "дата уточняется"}</span>
+          Старт сезона: <span className="text-ink">{site.startDate}</span>
         </p>
 
         <ApplyButtons className="mt-8 justify-center" />

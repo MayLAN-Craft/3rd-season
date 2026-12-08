@@ -8,8 +8,7 @@ export const community: Feature = {
   title: "Больше, чем сервер",
   summary:
     "Discord и Telegram переоформлены вокруг людей, а не только вокруг Minecraft. Это место, где можно собрать пати в другую игру, поболтать на любую тему и остаться на связи между сезонами.",
-  status: "ready",
-  accent: "gold",
+  accent: "ice",
   blocks: [
     {
       type: "cards",

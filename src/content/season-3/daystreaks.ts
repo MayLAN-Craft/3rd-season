@@ -1,27 +1,22 @@
-import type { IconName } from "@/components/ui/icons";
 import type { Feature } from "../types";
 
 export type StreakTier = {
   /** Сколько дней подряд нужно для этого значка */
   minDays: number;
-  name: string;
-  icon: IconName;
+  /** Символ значка из шрифта Minecraft */
+  symbol: string;
+  /** Цвет в формате Minecraft */
   color: string;
 };
 
-/**
- * TODO: пороги, названия и цвета — заглушки для демо.
- * Подставь реальные значения, когда система будет готова:
- * интерактив на странице подхватит их автоматически.
- */
 export const streakTiers: StreakTier[] = [
-  { minDays: 1, name: "Искра", icon: "spark", color: "#9babbd" },
-  { minDays: 3, name: "Огонёк", icon: "flame", color: "#ffd76b" },
-  { minDays: 7, name: "Костёр", icon: "flame", color: "#ff8a3d" },
-  { minDays: 14, name: "Пламя", icon: "flame", color: "#ff5a4f" },
-  { minDays: 30, name: "Пламя душ", icon: "flame", color: "#5fe0d0" },
-  { minDays: 60, name: "Аметист", icon: "star", color: "#b98cff" },
-  { minDays: 100, name: "Легенда", icon: "star", color: "#ffc83d" },
+  { minDays: 0, symbol: "✦", color: "#686868" },
+  { minDays: 1, symbol: "🔥", color: "#AAAAAA" },
+  { minDays: 3, symbol: "🔥", color: "#FFFF55" },
+  { minDays: 7, symbol: "🔥", color: "#FFAA00" },
+  { minDays: 14, symbol: "🔥", color: "#FF5555" },
+  { minDays: 30, symbol: "⚡", color: "#FF55FF" },
+  { minDays: 100, symbol: "★", color: "#55FFFF" },
 ];
 
 export const daystreaks: Feature = {
@@ -32,7 +27,6 @@ export const daystreaks: Feature = {
   title: "Новые дейстрики",
   summary:
     "Суффикс рядом с ником, который показывает, сколько дней подряд ты заходишь на сервер. Чем длиннее серия — тем круче цвет и значок.",
-  status: "in-progress",
   accent: "copper",
   blocks: [
     { type: "custom", component: "streak-demo" },
@@ -43,7 +37,7 @@ export const daystreaks: Feature = {
         {
           icon: "flame",
           title: "Растёт каждый день",
-          text: "Зашёл на сервер — серия продолжается. На определённых отметках суффикс меняет цвет и значок.",
+          text: "Зашёл на сервер — серия продолжается. На 1, 3, 7, 14, 30 и 100 днях суффикс меняет цвет и значок.",
         },
         {
           icon: "snowflake",
@@ -53,7 +47,7 @@ export const daystreaks: Feature = {
         {
           icon: "chat",
           title: "Видно всем",
-          text: "Суффикс отображается рядом с ником в чате и в списке игроков.",
+          text: "Суффикс отображается рядом с ником в чате и в списке игроков, а лидеры попадают в топ по дейстрикам.",
         },
       ],
     },

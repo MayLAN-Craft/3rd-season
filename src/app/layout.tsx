@@ -10,6 +10,8 @@ const minecraftDefault = localFont({
   weight: "400",
   style: "normal",
   display: "swap",
+  adjustFontFallback: false,
+  declarations: [{ prop: "size-adjust", value: "125%" }],
 });
 
 const pressStart = Press_Start_2P({

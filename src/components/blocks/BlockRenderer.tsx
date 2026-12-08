@@ -147,6 +147,40 @@ function Steps({ block }: { block: Of<"steps"> }) {
   );
 }
 
+function formatInlineCode(text: string) {
+  const parts = text.split(/(`[^`]+`)/g);
+  return parts.map((part, i) =>
+    part.startsWith("`") && part.endsWith("`") ? (
+      <code
+        key={i}
+        className="border-2 border-line bg-deep px-1.5 py-0.5 font-pixel text-base text-(--accent)"
+      >
+        {part.slice(1, -1)}
+      </code>
+    ) : (
+      part
+    ),
+  );
+}
+
+function List({ block }: { block: Of<"list"> }) {
+  return (
+    <div className="pixel-frame p-6 sm:p-8">
+      {block.title && (
+        <h3 className="mb-4 font-pixel text-2xl font-semibold text-white">{block.title}</h3>
+      )}
+      <ul className="space-y-3.5">
+        {block.items.map((item) => (
+          <li key={item} className="flex gap-3.5 text-base leading-relaxed text-ink/90 sm:text-lg">
+            <span className="mt-2.5 size-2.5 shrink-0 bg-(--accent)" aria-hidden="true" />
+            <span>{formatInlineCode(item)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Callout({ block }: { block: Of<"callout"> }) {
   const color = block.tone === "warn" ? "#ffc83d" : "#7fd6ff";
   return (
@@ -185,6 +219,8 @@ export function BlockRenderer({ block }: { block: Block }) {
       return <Compare block={block} />;
     case "steps":
       return <Steps block={block} />;
+    case "list":
+      return <List block={block} />;
     case "callout":
       return <Callout block={block} />;
     case "custom":

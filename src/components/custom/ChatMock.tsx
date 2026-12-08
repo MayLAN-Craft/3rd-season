@@ -30,9 +30,9 @@ export function ChatMock() {
                 {tier && (
                   <span
                     className="inline-flex items-center gap-1"
-                    style={{ color: tier.color }}
+                    style={{ color: tier.color, fontVariantEmoji: "text" }}
                   >
-                    <PixelIcon name={tier.icon} size={14} colors={{ o: tier.color }} />
+                    <span aria-hidden="true">{tier.symbol}</span>
                     {line.streak}
                   </span>
                 )}

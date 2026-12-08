@@ -1,8 +1,5 @@
 import type { IconName } from "@/components/ui/icons";
 
-/** Готовность фичи. `planned` показывает секцию как тизер «Скоро». */
-export type Status = "ready" | "in-progress" | "planned";
-
 export type Accent = "ice" | "grass" | "gold" | "redstone" | "amethyst" | "copper";
 
 export const accentColors: Record<Accent, string> = {
@@ -15,7 +12,7 @@ export const accentColors: Record<Accent, string> = {
 };
 
 /** Имена интерактивных блоков из src/components/custom/index.tsx */
-export type CustomBlockName = "chat-mock" | "streak-demo" | "events" | "apply";
+export type CustomBlockName = "chat-mock" | "streak-demo" | "events" | "apply" | "advancements";
 
 export type CardItem = {
   icon?: IconName;
@@ -47,6 +44,8 @@ export type Block =
     }
   /** Пронумерованные шаги */
   | { type: "steps"; title?: string; items: { title: string; text: string }[] }
+  /** Список пунктов (поддерживает `код` в обратных кавычках) */
+  | { type: "list"; title?: string; items: string[] }
   /** Заметка / предупреждение */
   | {
       type: "callout";
@@ -66,7 +65,6 @@ export type Feature = {
   eyebrow: string;
   title: string;
   summary: string;
-  status: Status;
   accent: Accent;
   blocks: Block[];
 };

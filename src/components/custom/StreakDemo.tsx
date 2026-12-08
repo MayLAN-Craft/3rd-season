@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { PixelIcon } from "@/components/ui/PixelIcon";
 import { streakTiers } from "@/content/season-3/daystreaks";
 
 const FROZEN_COLOR = "#bfeaff";
+const FROZEN_SYMBOL = "❄";
 const maxDays = Math.max(120, streakTiers[streakTiers.length - 1].minDays + 20);
 
 /** Интерактив: двигаешь дни — меняется суффикс рядом с ником */
@@ -12,9 +12,10 @@ export function StreakDemo() {
   const [days, setDays] = useState(7);
   const [frozen, setFrozen] = useState(false);
 
-  const tier = [...streakTiers].reverse().find((t) => days >= t.minDays);
+  const tier = [...streakTiers].reverse().find((t) => days >= t.minDays) ?? streakTiers[0];
   const next = streakTiers.find((t) => t.minDays > days);
-  const color = frozen ? FROZEN_COLOR : (tier?.color ?? "#9babbd");
+  const color = frozen ? FROZEN_COLOR : tier.color;
+  const symbol = frozen ? FROZEN_SYMBOL : tier.symbol;
 
   return (
     <div className="pixel-frame grid gap-8 p-5 sm:p-8 lg:grid-cols-[1.3fr_1fr]">
@@ -28,18 +29,13 @@ export function StreakDemo() {
           aria-live="polite"
         >
           <span className="font-bold text-white">Brusnika</span>
-          {tier ? (
-            <span className="inline-flex items-center gap-2" style={{ color }}>
-              <PixelIcon
-                name={frozen ? "snowflake" : tier.icon}
-                size={28}
-                colors={frozen ? { w: color } : { o: color }}
-              />
-              {days}
-            </span>
-          ) : (
-            <span className="text-lg text-muted">— серии пока нет</span>
-          )}
+          <span
+            className="inline-flex items-center gap-1.5"
+            style={{ color, fontVariantEmoji: "text" }}
+          >
+            <span aria-hidden="true">{symbol}</span>
+            {days}
+          </span>
         </div>
 
         <label className="mt-6 block">
@@ -64,22 +60,20 @@ export function StreakDemo() {
             type="button"
             onClick={() => setFrozen((v) => !v)}
             aria-pressed={frozen}
-            disabled={!tier}
+            disabled={days === 0}
             className="pixel-btn disabled:opacity-50"
             style={{ "--btn": frozen ? "#ff8a3d" : FROZEN_COLOR } as React.CSSProperties}
           >
-            <PixelIcon
-              name={frozen ? "flame" : "snowflake"}
-              size={20}
-              colors={{ w: "#0b1017", o: "#0b1017", y: "#0b1017" }}
-            />
+            <span aria-hidden="true" style={{ fontVariantEmoji: "text" }}>
+              {frozen ? "🔥" : FROZEN_SYMBOL}
+            </span>
             {frozen ? "Разморозить" : "Заморозить"}
           </button>
           <p className="min-w-0 flex-1 basis-56 text-sm text-muted">
             {frozen
               ? "Серия на паузе: значок сохранён и не сгорит, пока тебя нет."
               : next
-                ? `До значка «${next.name}» — ${next.minDays - days} дн.`
+                ? `До следующего значка (${next.minDays} дн.) — ещё ${next.minDays - days} дн.`
                 : "Максимальный значок получен."}
           </p>
         </div>
@@ -92,22 +86,34 @@ export function StreakDemo() {
             const current = t === tier;
             const reached = days >= t.minDays;
             return (
-              <li
-                key={t.minDays}
-                className={`flex items-center gap-3 border-[3px] px-3 py-1.5 font-pixel text-lg ${
-                  current ? "border-white bg-panel-2" : "border-transparent"
-                } ${reached ? "" : "opacity-40"}`}
-              >
-                <PixelIcon name={t.icon} size={22} colors={{ o: t.color }} />
-                <span style={{ color: t.color }}>{t.name}</span>
-                <span className="ml-auto text-muted">от {t.minDays} дн.</span>
+              <li key={t.minDays}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFrozen(false);
+                    setDays(t.minDays);
+                  }}
+                  className={`focus-ring flex w-full cursor-pointer items-center gap-3 border-[3px] px-3 py-1.5 text-left font-pixel text-lg transition-colors ${
+                    current ? "border-white bg-panel-2" : "border-transparent hover:bg-panel-2/60"
+                  } ${reached ? "" : "opacity-50"}`}
+                >
+                  <span
+                    className="inline-flex items-center gap-2"
+                    style={{ color: t.color, fontVariantEmoji: "text" }}
+                  >
+                    <span className="inline-block w-6 text-center" aria-hidden="true">
+                      {t.symbol}
+                    </span>
+                    <span>{t.minDays}</span>
+                  </span>
+                  <span className="ml-auto text-muted">
+                    {t.minDays === 0 ? "0 дн." : `от ${t.minDays} дн.`}
+                  </span>
+                </button>
               </li>
             );
           })}
         </ul>
-        <p className="mt-3 text-xs text-muted">
-          Пороги и названия предварительные — финальные объявим перед стартом.
-        </p>
       </div>
     </div>
   );
