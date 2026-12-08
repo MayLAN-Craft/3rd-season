@@ -12,9 +12,15 @@ npm run build    # продакшен-сборка
 npm run lint
 ```
 
-## Деплой на Vercel
+## Деплой на GitHub Pages
 
-Импортируй репозиторий в Vercel — настройки по умолчанию подходят, переменные окружения не нужны.
+Репозиторий настроен на статический экспорт (`output: "export"` в `next.config.ts`) и автодеплой через GitHub Actions (`.github/workflows/deploy.yml`).
+
+1. Запушь проект в GitHub (ветка `main`).
+2. Открой **Settings → Pages** в репозитории.
+3. В разделе **Build and deployment → Source** выбери **GitHub Actions**.
+
+При каждом пуше в `main` сайт автоматически соберётся в `out/` и опубликуется. `basePath` подставляется автоматически из настроек GitHub Pages (работает и для `username.github.io/repo`, и для своего домена).
 
 ## Где что лежит
 
